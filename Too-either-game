@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Too or Either Game</title>
+<style>
+body{font-family:Arial;text-align:center;background:#f5f7fa;}
+.box{background:white;width:80%;margin:40px auto;padding:20px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.1);}
+button{font-size:20px;padding:10px 30px;margin:10px;border:none;border-radius:6px;cursor:pointer;}
+#too{background:#7bc96f;}
+#either{background:#ff8a80;}
+#feedback{font-size:22px;margin-top:15px;}
+#score{font-size:20px;margin-top:10px;}
+.good{color:green;}
+.bad{color:red;}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h1>Too or Either?</h1>
+<p id="sentence"></p>
+
+<button id="too" onclick="checkAnswer('too')">too</button>
+<button id="either" onclick="checkAnswer('either')">either</button>
+
+<p id="feedback"></p>
+<p id="score">Score: 0</p>
+</div>
+
+<script>
+const questions = [
+ {q:"I am happy, and Tom is happy ___.", a:"too", type:"good"},
+ {q:"She likes cats, and I like cats ___.", a:"too", type:"good"},
+ {q:"I can swim, and my sister can swim ___.", a:"too", type:"good"},
+ {q:"I don't like milk, and my brother doesn't like milk ___.", a:"either", type:"bad"},
+ {q:"She isn't tall, and I am not tall ___.", a:"either", type:"bad"},
+ {q:"We don't have homework, and they don't have homework ___.", a:"either", type:"bad"},
+ {q:"He likes pizza, and I like pizza ___.", a:"too", type:"good"},
+ {q:"I don't have a pen, and Mary doesn't have a pen ___.", a:"either", type:"bad"}
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion(){
+ document.getElementById("sentence").className="";
+ document.getElementById("sentence").innerText = questions[current].q;
+ document.getElementById("feedback").innerText="";
+}
+loadQuestion();
+
+function checkAnswer(ans){
+ let correct = questions[current].a;
+ let type = questions[current].type;
+
+ if(ans === correct){
+   score += 10;
+   document.getElementById("feedback").innerText = "Great job! 👍";
+ } else {
+   document.getElementById("feedback").innerText = "Try again! Is it a good or bad sentence?";
+ }
+
+ document.getElementById("sentence").className = type === "good" ? "good" : "bad";
+ document.getElementById("score").innerText = "Score: " + score;
+
+ current++;
+ if(current < questions.length){
+   setTimeout(loadQuestion,1200);
+ } else {
+   setTimeout(function(){
+     document.getElementById("sentence").innerText="🎉 You finished! Final Score: "+score;
+     document.getElementById("feedback").innerText="";
+   },1200);
+ }
+}
+</script>
+
+</body>
+</html>
